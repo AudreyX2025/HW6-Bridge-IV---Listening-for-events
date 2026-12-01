@@ -68,7 +68,7 @@ def scan_blocks(chain, start_block, end_block, contract_address, eventfile='depo
                 'token': evt.args['token'],
                 'recipient': evt.args['recipient'],
                 'amount': evt.args['amount'],
-                'transactionHash': Web3.to_hex(evt.transactionHash),
+                'transactionHash': evt.transactionHash.hex().removeprefix('0x'),
                 'address': evt.address
             })
 
@@ -102,7 +102,7 @@ def scan_blocks(chain, start_block, end_block, contract_address, eventfile='depo
                     'token': evt.args['token'],
                     'recipient': evt.args['recipient'],
                     'amount': evt.args['amount'],
-                    'transactionHash': Web3.to_hex(evt.transactionHash),
+                    'transactionHash': evt.transactionHash.hex().removeprefix('0x'),
                     'address': evt.address
                 })
 
